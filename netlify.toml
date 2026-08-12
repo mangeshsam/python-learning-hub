@@ -1,0 +1,47 @@
+# Netlify Configuration for Python Learning Hub
+# Static site deployment configuration
+
+[build]
+  # No build command needed - this is pure HTML/CSS/JS
+  command = ""
+  publish = "."
+
+[context.production]
+  # Production environment settings
+  publish = "."
+
+# Redirect configuration
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Headers for better performance
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Cache settings
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "max-age=31536000, immutable"

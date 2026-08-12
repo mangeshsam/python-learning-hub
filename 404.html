@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found - Python Learning Hub</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .error-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #3776ab, #2d5a87);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .error-content {
+            max-width: 600px;
+        }
+        
+        .error-content h1 {
+            font-size: 5rem;
+            margin: 0;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .error-content h2 {
+            font-size: 2rem;
+            margin: 10px 0;
+            font-weight: 500;
+        }
+        
+        .error-content p {
+            font-size: 1.1rem;
+            margin: 20px 0;
+            opacity: 0.95;
+        }
+        
+        .error-content a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background-color: #ffd43b;
+            color: #000;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .error-content a:hover {
+            background-color: #f0c530;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="error-page">
+        <div class="error-content">
+            <h1>404</h1>
+            <h2>Page Not Found</h2>
+            <p>Sorry! The page you're looking for doesn't exist or has been moved.</p>
+            <p>🐍 Let's get you back to learning Python!</p>
+            <a href="/">Go Back Home</a>
+        </div>
+    </div>
+    
+    <script>
+        // Redirect to home page after 5 seconds
+        setTimeout(function() {
+            // Only auto-redirect if this is truly a 404
+            if (document.referrer === '' || document.referrer === undefined) {
+                console.log('Page not found. You can click to go home or it will redirect in a few seconds.');
+            }
+        }, 2000);
+    </script>
+</body>
+</html>

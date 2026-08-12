@@ -1,0 +1,68 @@
+{
+  "name": "python-learning-hub",
+  "version": "1.0.0",
+  "description": "A modern, interactive educational website for learning Python fundamentals. Built with pure HTML, CSS, and JavaScript with Pyodide for in-browser Python execution.",
+  "author": "Python Learning Hub Contributors",
+  "license": "MIT",
+  "keywords": [
+    "python",
+    "learning",
+    "education",
+    "interactive",
+    "tutorial",
+    "beginner",
+    "pyodide",
+    "web-based"
+  ],
+  "homepage": "https://python-learning-hub.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/python-learning-hub"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/python-learning-hub/issues"
+  },
+  "private": false,
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "python -m SimpleHTTPServer 8000"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "files": [
+    "index.html",
+    "css/",
+    "js/",
+    "assets/",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "project": {
+    "name": "Python Learning Hub",
+    "description": "Learn Python from Zero to Practical",
+    "tagline": "Interactive notes, examples, and coding simulations designed for beginners",
+    "sections": [
+      "What is Python?",
+      "Why Learn Python?",
+      "Python Features",
+      "Python Syntax",
+      "print() Function",
+      "Print Formatting",
+      "Python Simulator",
+      "Practice Questions"
+    ],
+    "features": [
+      "Interactive Python Simulator with Pyodide",
+      "Dark/Light Mode Toggle",
+      "Progress Tracking",
+      "Search Functionality",
+      "Responsive Design",
+      "Copy Code Buttons",
+      "Practice Questions with Hints",
+      "No Backend Required"
+    ]
+  }
+}

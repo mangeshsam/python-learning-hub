@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Learning Hub - Learn Python from Zero to Practical</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>🐍 Python Learning Hub</h1>
+            </div>
+            
+            <div class="navbar-menu" id="navbarMenu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#what-is-python" class="nav-link">Python Basics</a>
+                <a href="#print-statement" class="nav-link">Print Statement</a>
+                <a href="#print-formatting" class="nav-link">Print Formatting</a>
+                <a href="#simulator" class="nav-link">Simulator</a>
+                <a href="#practice" class="nav-link">Practice</a>
+            </div>
+
+            <div class="navbar-controls">
+                <input type="text" id="searchBox" class="search-box" placeholder="Search Python Topics...">
+                <button id="themeToggle" class="theme-toggle" title="Toggle dark/light mode">🌙</button>
+                <button class="hamburger" id="hamburger">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Progress Bar -->
+        <div class="progress-section">
+            <p>Your Progress</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <p id="progressText">0%</p>
+        </div>
+
+        <!-- Sidebar Navigation (Desktop) -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-section">
+                <h3>PYTHON BASICS</h3>
+                <ul>
+                    <li><a href="#what-is-python" class="sidebar-link">What is Python?</a></li>
+                    <li><a href="#why-python" class="sidebar-link">Why Python?</a></li>
+                    <li><a href="#python-features" class="sidebar-link">Python Features</a></li>
+                    <li><a href="#python-syntax" class="sidebar-link">Python Syntax</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <h3>PRINT FUNCTION</h3>
+                <ul>
+                    <li><a href="#print-statement" class="sidebar-link">print() Basics</a></li>
+                    <li><a href="#multiple-values" class="sidebar-link">Multiple Values</a></li>
+                    <li><a href="#sep-parameter" class="sidebar-link">sep Parameter</a></li>
+                    <li><a href="#end-parameter" class="sidebar-link">end Parameter</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <h3>PRINT FORMATTING</h3>
+                <ul>
+                    <li><a href="#print-formatting" class="sidebar-link">All Formatting Methods</a></li>
+                    <li><a href="#print-formatting" class="sidebar-link">f-strings</a></li>
+                    <li><a href="#print-formatting" class="sidebar-link">format() Method</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <h3>PRACTICE</h3>
+                <ul>
+                    <li><a href="#simulator" class="sidebar-link">Python Simulator</a></li>
+                    <li><a href="#practice" class="sidebar-link">Practice Questions</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Learn Python from Zero to Practical</h1>
+                <p>Interactive notes, examples, and coding simulations designed for beginners.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="document.querySelector('#what-is-python').scrollIntoView({behavior: 'smooth'})">Start Learning</button>
+                    <button class="btn btn-secondary" onclick="document.querySelector('#simulator').scrollIntoView({behavior: 'smooth'})">Try Python Simulator</button>
+                </div>
+            </div>
+            <div class="hero-background"></div>
+        </section>
+
+        <!-- Learning Cards -->
+        <section class="learning-cards">
+            <div class="card" onclick="document.querySelector('#what-is-python').scrollIntoView({behavior: 'smooth'})">
+                <div class="card-icon">🐍</div>
+                <h3>What is Python?</h3>
+                <p>Understand Python fundamentals</p>
+            </div>
+            <div class="card" onclick="document.querySelector('#why-python').scrollIntoView({behavior: 'smooth'})">
+                <div class="card-icon">💡</div>
+                <h3>Why Python?</h3>
+                <p>Learn why Python is popular</p>
+            </div>
+            <div class="card" onclick="document.querySelector('#python-features').scrollIntoView({behavior: 'smooth'})">
+                <div class="card-icon">⚙️</div>
+                <h3>Python Features</h3>
+                <p>Explore Python's key features</p>
+            </div>
+            <div class="card" onclick="document.querySelector('#print-statement').scrollIntoView({behavior: 'smooth'})">
+                <div class="card-icon">🖨️</div>
+                <h3>Print Statement</h3>
+                <p>Master the print() function</p>
+            </div>
+            <div class="card" onclick="document.querySelector('#print-formatting').scrollIntoView({behavior: 'smooth'})">
+                <div class="card-icon">🎨</div>
+                <h3>Print Formatting</h3>
+                <p>Format your output beautifully</p>
+            </div>
+            <div class="card" onclick="document.querySelector('#simulator').scrollIntoView({behavior: 'smooth'})">
+                <div class="card-icon">💻</div>
+                <h3>Code Simulator</h3>
+                <p>Run Python code in browser</p>
+            </div>
+        </section>
+
+        <!-- What is Python Section -->
+        <section id="what-is-python" class="content-section">
+            <h2>What is Python?</h2>
+            <div class="section-content">
+                <p>Python is a <strong>high-level, interpreted, general-purpose programming language</strong> known for its simple and readable syntax. It was created by Guido van Rossum and first released in 1991.</p>
+                
+                <div class="concepts-grid">
+                    <div class="concept-box">
+                        <h4>High-Level Language</h4>
+                        <p>Python abstracts away complex hardware details, making it easier to write and understand code.</p>
+                    </div>
+                    <div class="concept-box">
+                        <h4>Interpreted Language</h4>
+                        <p>Python code is executed line by line by an interpreter, no compilation needed before running.</p>
+                    </div>
+                    <div class="concept-box">
+                        <h4>General-Purpose Language</h4>
+                        <p>Python can be used for web development, data science, AI, automation, and much more.</p>
+                    </div>
+                    <div class="concept-box">
+                        <h4>Easy Syntax</h4>
+                        <p>Python's syntax is designed to be simple and readable, making it perfect for beginners.</p>
+                    </div>
+                    <div class="concept-box">
+                        <h4>Dynamically Typed</h4>
+                        <p>Variables don't require explicit type declaration; Python determines the type automatically.</p>
+                    </div>
+                    <div class="concept-box">
+                        <h4>Large Community</h4>
+                        <p>Python has a massive community with countless libraries and resources available.</p>
+                    </div>
+                </div>
+
+                <h3>Simple Example</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Python Code</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+                    </div>
+                    <pre><code>print("Hello, Python!")</code></pre>
+                </div>
+
+                <h3>Expected Output</h3>
+                <div class="output-block">
+                    <pre><code>Hello, Python!</code></pre>
+                </div>
+
+                <button class="btn btn-primary mark-complete" data-section="what-is-python">Mark as Completed</button>
+            </div>
+        </section>
+
+        <!-- Why Python Section -->
+        <section id="why-python" class="content-section">
+            <h2>Why Learn Python?</h2>
+            <div class="section-content">
+                <p>Python has become one of the most popular programming languages in the world. Here's why:</p>
+                
+                <div class="reasons-grid">
+                    <div class="reason-card">
+                        <div class="reason-icon">📚</div>
+                        <h4>Easy to Learn</h4>
+                        <p>Simple syntax that reads like English makes Python perfect for beginners.</p>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-icon">🚀</div>
+                        <h4>Fast Development</h4>
+                        <p>Write programs quickly and get results faster than with other languages.</p>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-icon">👥</div>
+                        <h4>Large Community</h4>
+                        <p>Millions of developers, countless tutorials, and extensive documentation.</p>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-icon">📊</div>
+                        <h4>Data Science</h4>
+                        <p>Python is the de facto language for data analysis with libraries like pandas and NumPy.</p>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-icon">🤖</div>
+                        <h4>Machine Learning</h4>
+                        <p>Libraries like scikit-learn, TensorFlow, and PyTorch make AI development accessible.</p>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-icon">🌐</div>
+                        <h4>Web Development</h4>
+                        <p>Frameworks like Django and Flask enable rapid web application development.</p>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-icon">⚡</div>
+                        <h4>Automation</h4>
+                        <p>Automate repetitive tasks and save hours of manual work.</p>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-icon">🏢</div>
+                        <h4>Industry Standard</h4>
+                        <p>Used by top companies like Google, Netflix, Instagram, and Spotify.</p>
+                    </div>
+                </div>
+
+                <h3>Real-World Applications</h3>
+                <div class="applications">
+                    <div class="app-item">
+                        <h4>Data Science</h4>
+                        <p>Python is widely used for data analysis and visualization using libraries such as Pandas, NumPy, and Matplotlib.</p>
+                    </div>
+                    <div class="app-item">
+                        <h4>Machine Learning</h4>
+                        <p>Python provides powerful libraries such as scikit-learn, TensorFlow, PyTorch, and Keras for building intelligent systems.</p>
+                    </div>
+                    <div class="app-item">
+                        <h4>Automation</h4>
+                        <p>Python can automate repetitive tasks like file processing, web scraping, and system administration.</p>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary mark-complete" data-section="why-python">Mark as Completed</button>
+            </div>
+        </section>
+
+        <!-- Python Features Section -->
+        <section id="python-features" class="content-section">
+            <h2>Python Features</h2>
+            <div class="section-content">
+                <p>Python offers numerous features that make it an excellent choice for programming:</p>
+                
+                <div class="features-grid">
+                    <div class="feature-box">
+                        <div class="feature-number">✓</div>
+                        <h4>Simple & Readable</h4>
+                        <p>Code written in Python looks like natural English and is easy to understand.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-number">✓</div>
+                        <h4>Open Source</h4>
+                        <p>Python is free and its source code is available for everyone to use and modify.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-number">✓</div>
+                        <h4>Cross-Platform</h4>
+                        <p>Python runs on Windows, Linux, macOS, and other operating systems seamlessly.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-number">✓</div>
+                        <h4>Interpreted</h4>
+                        <p>No compilation needed; Python code is executed directly by the interpreter.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-number">✓</div>
+                        <h4>Object-Oriented</h4>
+                        <p>Python supports object-oriented programming with classes and objects.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-number">✓</div>
+                        <h4>Dynamically Typed</h4>
+                        <p>Variable types are determined at runtime, making code more flexible.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-number">✓</div>
+                        <h4>Extensive Libraries</h4>
+                        <p>Python has a rich ecosystem with thousands of libraries for various tasks.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-number">✓</div>
+                        <h4>Community Support</h4>
+                        <p>Active community provides tutorials, documentation, and help forums.</p>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary mark-complete" data-section="python-features">Mark as Completed</button>
+            </div>
+        </section>
+
+        <!-- Python Syntax Section -->
+        <section id="python-syntax" class="content-section">
+            <h2>Python Syntax Basics</h2>
+            <div class="section-content">
+                <p>Let's understand the basic structure of Python code:</p>
+                
+                <h3>Example Program</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Python Code</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+                    </div>
+                    <pre><code>name = "Mangesh"
+age = 25
+
+print(name)
+print(age)</code></pre>
+                </div>
+
+                <h3>Line-by-Line Explanation</h3>
+                <div class="explanation-box">
+                    <div class="explanation-item">
+                        <h4><code>name = "Mangesh"</code></h4>
+                        <p>This line creates a variable named <code>name</code> and assigns the string value <code>"Mangesh"</code> to it.</p>
+                    </div>
+                    <div class="explanation-item">
+                        <h4><code>age = 25</code></h4>
+                        <p>This line creates a variable named <code>age</code> and assigns the integer value <code>25</code> to it.</p>
+                    </div>
+                    <div class="explanation-item">
+                        <h4><code>print(name)</code></h4>
+                        <p>The <code>print()</code> function displays the value of the <code>name</code> variable on the screen.</p>
+                    </div>
+                    <div class="explanation-item">
+                        <h4><code>print(age)</code></h4>
+                        <p>The <code>print()</code> function displays the value of the <code>age</code> variable on the screen.</p>
+                    </div>
+                </div>
+
+                <h3>Key Concepts</h3>
+                <ul class="concept-list">
+                    <li><strong>Variables:</strong> Named containers that store values. Use <code>=</code> to assign values.</li>
+                    <li><strong>Indentation:</strong> Python uses indentation to define code blocks (unlike other languages that use braces).</li>
+                    <li><strong>Comments:</strong> Use <code>#</code> to write comments that explain your code.</li>
+                    <li><strong>Colon (:):</strong> Used to start a new code block in loops, functions, and conditionals.</li>
+                    <li><strong>Statements:</strong> A single line of instruction that Python can execute.</li>
+                </ul>
+
+                <h3>Try It Yourself</h3>
+                <div class="interactive-example">
+                    <div class="example-label">Modify and run this code:</div>
+                    <textarea class="example-code" data-example="1">name = "Mangesh"
+age = 25
+
+print(name)
+print(age)</textarea>
+                    <button class="btn btn-success" onclick="runSimplifiedExample(this)">Run Code</button>
+                    <div class="example-output"></div>
+                </div>
+
+                <button class="btn btn-primary mark-complete" data-section="python-syntax">Mark as Completed</button>
+            </div>
+        </section>
+
+        <!-- Print Statement Section -->
+        <section id="print-statement" class="content-section">
+            <h2>Python print() Function</h2>
+            <div class="section-content">
+                <p>The <code>print()</code> function is used to display information/output on the screen. It's one of the most fundamental functions in Python.</p>
+                
+                <h3>Basic Syntax</h3>
+                <div class="syntax-box">
+                    <code>print(value)</code>
+                </div>
+
+                <h3>Examples</h3>
+
+                <div class="example">
+                    <h4>Example 1: Print a String</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Python Code</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+                        </div>
+                        <pre><code>print("Hello World")</code></pre>
+                    </div>
+                    <div class="output-label">Output:</div>
+                    <div class="output-block">
+                        <pre><code>Hello World</code></pre>
+                    </div>
+                </div>
+
+                <div class="example">
+                    <h4>Example 2: Print a Number</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Python Code</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+                        </div>
+                        <pre><code>print(100)</code></pre>
+                    </div>
+                    <div class="output-label">Output:</div>
+                    <div class="output-block">
+                        <pre><code>100</code></pre>
+                    </div>
+                </div>
+
+                <div class="example">
+                    <h4>Example 3: Print Arithmetic Result</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Python Code</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+                        </div>
+                        <pre><code>print(10 + 20)</code></pre>
+                    </div>
+                    <div class="output-label">Output:</div>
+                    <div class="output-block">
+                        <pre><code>30</code></pre>
+                    </div>
+                </div>
+
+                <div class="example">
+                    <h4>Example 4: Print Variable Values</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Python Code</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+                        </div>
+                        <pre><code>name = "Mangesh"
+print(name)</code></pre>
+                    </div>
+                    <div class="output-label">Output:</div>
+                    <div class="output-block">
+                        <pre><code>Mangesh</code></pre>
+                    </div>
+                </div>
+
+                <h3>Try It Yourself</h3>
+                <div class="interactive-example">
+                    <div class="example-label">Modify and run this code:</div>
+                    <textarea class="example-code" data-example="2">print("Hello World")</textarea>
+                    <button class="btn btn-success" onclick="runSimplifiedExample(this)">Run Code</button>
+                    <div class="example-output"></div>
+                </div>
+
+                <button class="btn btn-primary mark-complete" data-section="print-statement">Mark as Completed</button>
+            </div>
+        </section>
+
+        <!-- Multiple Values in Print Section -->
+        <section id="multiple-values" class="content-section">
+            <h2>Multiple Values in print()</h2>
+            <div class="section-content">
+                <p>The <code>print()</code> function can display multiple values at once using commas:</p>
+                
+                <div class="example">
+                    <h4>Example 1: Print Multiple Values</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Python Code</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+                        </div>
+                        <pre><code>name = "Mangesh"
+age = 25
+
+print(name, age)</code></pre>
+                    </div>
+                    <div class="output-label">Output:</div>
+                    <div class="output-block">
+                        <pre><code>Mangesh 25</code></pre>
+                    </div>
+                    <p><strong>Explanation:</strong> When multiple values are separated by commas, Python prints them with a space between each value.</p>
+                </div>
+
+                <div class="example">
+                    <h4>Example 2: Print with Labels</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Python Code</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+                        </div>
+                        <pre><code>name = "Mangesh"
+age = 25
+
+print("Name:", name)
+print("Age:", age)</code></pre>
+                    </div>
+                    <div class="output-label">Output:</div>
+                    <div class="output-block">
+                        <pre><code>Name: Mangesh
+Age: 25</code></pre>
+                    </div>
+                </div>
+
+                <h3>Try It Yourself</h3>
+                <div class="interactive-example">
+                    <div class="example-label">Modify and run this code:</div>
+                    <textarea class="example-code" data-example="3">name = "Mangesh"
+age = 25
+print(name, age)</textarea>
+                    <button class="btn btn-success" onclick="runSimplifiedExample(this)">Run Code</button>
+                    <div class="example-output"></div>
+                </div>
+
+                <button class="btn btn-primary mark-complete" data-section="multiple-values">Mark as Completed</button>
+            </div>
+        </section>
+
+        <!-- sep Parameter Section -->
+        <section id="sep-parameter" class="content-section">
+            <h2>The sep Parameter</h2>
+            <div class="section-content">
+                <p>The <code>sep</code> parameter controls what character separates multiple values in <code>print()</code>. By default, it's a space.</p>
+                
+                <h3>Syntax</h3>
+                <div class="syntax-box">
+                    <code>print(value1, value2, sep="separator")</code>
+                </div>
+
+                <div class="example">
+                    <h4>Example 1: Using Pipe as Separator</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Python Code</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+                        </div>
+                        <pre><code>print("Python", "SQL", "Power BI", sep=" | ")</code></pre>
+                    </div>
+                    <div class="output-label">Output:</div>
+                    <div class="output-block">
+                        <pre><code>Python | SQL | Power BI</code></pre>
+                    </div>
+                </div>
+
+                <div class="example">
+                    <h4>Example 2: Using Hyphen as Separator</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Python Code</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+                        </div>
+                        <pre><code>print("Python", "Data", "Science", sep="-")</code></pre>
+                    </div>
+                    <div class="output-label">Output:</div>
+                    <div class="output-block">
+                        <pre><code>Python-Data-Science</code></pre>
+                    </div>
+                </div>
+
+                <h3>Try It Yourself - Modify the Separator</h3>
+                <div class="interactive-example">
+                    <div class="example-label">Modify the separator:</div>
+                    <textarea class="example-code" data-example="4">print("Python", "SQL", "Power BI", sep=" | ")</textarea>
+                    <button class="btn btn-success" onclick="runSimplifiedExample(this)">Run Code</button>
+                    <div class="example-output"></div>
+                </div>
+
+                <button class="btn btn-primary mark-complete" data-section="sep-parameter">Mark as Completed</button>
+            </div>
+        </section>
+
+        <!-- end Parameter Section -->
+        <section id="end-parameter" class="content-section">
+            <h2>The end Parameter</h2>
+            <div class="section-content">
+                <p>The <code>end</code> parameter controls what character appears at the end of the output. By default, it's a newline (<code>\n</code>).</p>
+                
+                <h3>Syntax</h3>
+                <div class="syntax-box">
+                    <code>print(value, end="character")</code>
+                </div>
+
+                <div class="example">
+                    <h4>Example 1: Print on Same Line</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Python Code</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+                        </div>
+                        <pre><code>print("Hello", end=" ")
+print("Python")</code></pre>
+                    </div>
+                    <div class="output-label">Output:</div>
+                    <div class="output-block">
+                        <pre><code>Hello Python</code></pre>
+                    </div>
+                    <p><strong>Explanation:</strong> Without the <code>end</code> parameter, each print would be on a new line. With <code>end=" "</code>, the first print ends with a space instead of a newline.</p>
+                </div>
+
+                <div class="example">
+                    <h4>Example 2: Custom End Character</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Python Code</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+                        </div>
+                        <pre><code>print("Python", end=" -> ")
+print("Programming")</code></pre>
+                    </div>
+                    <div class="output-label">Output:</div>
+                    <div class="output-block">
+                        <pre><code>Python -> Programming</code></pre>
+                    </div>
+                </div>
+
+                <h3>Try It Yourself</h3>
+                <div class="interactive-example">
+                    <div class="example-label">Modify and run this code:</div>
+                    <textarea class="example-code" data-example="5">print("Hello", end=" ")
+print("Python")</textarea>
+                    <button class="btn btn-success" onclick="runSimplifiedExample(this)">Run Code</button>
+                    <div class="example-output"></div>
+                </div>
+
+                <button class="btn btn-primary mark-complete" data-section="end-parameter">Mark as Completed</button>
+            </div>
+        </section>
+
+        <!-- Print Formatting Section -->
+        <section id="print-formatting" class="content-section">
+            <h2>Python Print Formatting</h2>
+            <div class="section-content">
+                <p>There are multiple ways to format output in Python. Let's explore each method:</p>
+                
+                <!-- Method 1: Comma -->
+                <div class="formatting-method">
+                    <h3>Method 1: Using Comma (Simplest)</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Python Code</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+                        </div>
+                        <pre><code>name = "Mangesh"
+age = 25
+
+print("Name:", name)
+print("Age:", age)</code></pre>
+                    </div>
+                    <div class="output-label">Output:</div>
+                    <div class="output-block">
+                        <pre><code>Name: Mangesh
+Age: 25</code></pre>
+                    </div>
+                    <p><strong>Pros:</strong> Simple and readable. <strong>Cons:</strong> Limited formatting control.</p>
+                </div>
+
+                <!-- Method 2: String Concatenation -->
+                <div class="formatting-method">
+                    <h3>Method 2: String Concatenation</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Python Code</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+                        </div>
+                        <pre><code>name = "Mangesh"
+
+print("My name is " + name)</code></pre>
+                    </div>
+                    <div class="output-label">Output:</div>
+                    <div class="output-block">
+                        <pre><code>My name is Mangesh</code></pre>
+                    </div>
+                    <p><strong>Explanation:</strong> Strings are combined using the <code>+</code> operator. Note: Use <code>str()</code> to convert numbers to strings before concatenating.</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Example with Numbers</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+                        </div>
+                        <pre><code>age = 25
+print("My age is " + str(age))</code></pre>
+                    </div>
+                </div>
+
+                <!-- Method 3: f-strings -->
+                <div class="formatting-method">
+                    <h3>Method 3: f-strings (RECOMMENDED) ⭐</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Python Code</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+                        </div>
+                        <pre><code>name = "Mangesh"
+age = 25
+
+print(f"My name is {name} and I am {age} years old.")</code></pre>
+                    </div>
+                    <div class="output-label">Output:</div>
+                    <div class="output-block">
+                        <pre><code>My name is Mangesh and I am 25 years old.</code></pre>
+                    </div>
+                    <p><strong>Key Points:</strong></p>
+                    <ul class="concept-list">
+                        <li>Start the string with <code>f</code> prefix: <code>f"..."</code></li>
+                        <li>Put variables in curly braces: <code>{variable_name}</code></li>
+                        <li>Variables are automatically converted to strings</li>
+                        <li>You can use expressions inside braces: <code>{10 + 20}</code></li>
+                    </ul>
+                </div>
+
+                <!-- Method 4: format() -->
+                <div class="formatting-method">
+                    <h3>Method 4: format() Method</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Python Code</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+                        </div>
+                        <pre><code>name = "Mangesh"
+age = 25
+
+print("My name is {} and I am {} years old.".format(name, age))</code></pre>
+                    </div>
+                    <div class="output-label">Output:</div>
+                    <div class="output-block">
+                        <pre><code>My name is Mangesh and I am 25 years old.</code></pre>
+                    </div>
+                    <p><strong>Explanation:</strong> Placeholders <code>{}</code> in the string are replaced with values from <code>.format()</code>.</p>
+                </div>
+
+                <!-- Comparison Table -->
+                <div class="formatting-method">
+                    <h3>Comparison Table</h3>
+                    <div class="table-wrapper">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Method</th>
+                                    <th>Example</th>
+                                    <th>Difficulty</th>
+                                    <th>Best For</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Comma</strong></td>
+                                    <td><code>print("Age:", age)</code></td>
+                                    <td>Easy</td>
+                                    <td>Simple outputs</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Concatenation</strong></td>
+                                    <td><code>"Age: " + str(age)</code></td>
+                                    <td>Easy</td>
+                                    <td>Simple strings</td>
+                                </tr>
+                                <tr class="highlighted">
+                                    <td><strong>f-string</strong></td>
+                                    <td><code>f"Age: {age}"</code></td>
+                                    <td>Easy</td>
+                                    <td>Modern Python (Recommended)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>format()</strong></td>
+                                    <td><code>"Age: {}".format(age)</code></td>
+                                    <td>Intermediate</td>
+                                    <td>Complex formatting</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <h3>Try It Yourself</h3>
+                <div class="interactive-example">
+                    <div class="example-label">Test different formatting methods:</div>
+                    <textarea class="example-code" data-example="6">name = "Mangesh"
+age = 25
+
+print(f"My name is {name} and I am {age} years old.")</textarea>
+                    <button class="btn btn-success" onclick="runSimplifiedExample(this)">Run Code</button>
+                    <div class="example-output"></div>
+                </div>
+
+                <button class="btn btn-primary mark-complete" data-section="print-formatting">Mark as Completed</button>
+            </div>
+        </section>
+
+        <!-- Python Simulator Section -->
+        <section id="simulator" class="content-section">
+            <h2>Python Code Simulator</h2>
+            <div class="section-content">
+                <p>Write and run Python code right here in your browser. This simulator supports print(), variables, strings, numbers, basic arithmetic, and f-strings.</p>
+                
+                <div class="simulator-container">
+                    <div class="simulator-editor">
+                        <div class="editor-header">
+                            <span class="editor-title">💻 Code Editor</span>
+                            <span id="pythonStatus" class="python-status">Initializing Python...</span>
+                        </div>
+                        <textarea id="codeEditor" class="code-editor" placeholder="Write your Python code here...">name = "Mangesh"
+age = 25
+
+print("Name:", name)
+print("Age:", age)
+print(f"Welcome {name}!")</textarea>
+                    </div>
+
+                    <div class="simulator-output">
+                        <div class="output-header">
+                            <span class="output-title">📤 Output Console</span>
+                        </div>
+                        <div id="codeOutput" class="code-output">Output will appear here...</div>
+                    </div>
+                </div>
+
+                <div class="simulator-buttons">
+                    <button id="runBtn" class="btn btn-success" onclick="runPythonCode()" disabled>▶ Run Code</button>
+                    <button class="btn btn-warning" onclick="clearOutput()">🗑️ Clear Output</button>
+                    <button class="btn btn-info" onclick="resetSimulator()">↺ Reset Code</button>
+                </div>
+
+                <div class="code-examples">
+                    <h3>Quick Examples</h3>
+                    <button class="quick-example-btn" onclick="loadExample('example1')">Hello World</button>
+                    <button class="quick-example-btn" onclick="loadExample('example2')">Variables</button>
+                    <button class="quick-example-btn" onclick="loadExample('example3')">Arithmetic</button>
+                    <button class="quick-example-btn" onclick="loadExample('example4')">sep Parameter</button>
+                    <button class="quick-example-btn" onclick="loadExample('example5')">end Parameter</button>
+                    <button class="quick-example-btn" onclick="loadExample('example6')">f-strings</button>
+                </div>
+
+                <button class="btn btn-primary mark-complete" data-section="simulator">Mark as Completed</button>
+            </div>
+        </section>
+
+        <!-- Practice Questions Section -->
+        <section id="practice" class="content-section">
+            <h2>Practice Questions</h2>
+            <div class="section-content">
+                <p>Test your knowledge with these beginner-friendly practice questions. Try to solve them on your own first, then check the hints!</p>
+
+                <div class="practice-question">
+                    <div class="question-header">
+                        <h3>Question 1</h3>
+                        <span class="difficulty">⭐ Beginner</span>
+                    </div>
+                    <p><strong>Task:</strong> Write a Python program to print:</p>
+                    <div class="code-block">
+                        <pre><code>Hello Python</code></pre>
+                    </div>
+                    <button class="btn btn-hint" onclick="toggleHint(this)">💡 Show Hint</button>
+                    <div class="hint" style="display: none;">
+                        <strong>Hint:</strong> Use the <code>print()</code> function with a string.
+                        <div class="code-block" style="margin-top: 10px;">
+                            <pre><code>print("Hello Python")</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <div class="question-header">
+                        <h3>Question 2</h3>
+                        <span class="difficulty">⭐ Beginner</span>
+                    </div>
+                    <p><strong>Task:</strong> Create a program that prints:</p>
+                    <div class="code-block">
+                        <pre><code>My name is Mangesh
+My age is 25
+My city is Mumbai</code></pre>
+                    </div>
+                    <button class="btn btn-hint" onclick="toggleHint(this)">💡 Show Hint</button>
+                    <div class="hint" style="display: none;">
+                        <strong>Hint:</strong> Create variables for name, age, and city, then use print() statements.
+                        <div class="code-block" style="margin-top: 10px;">
+                            <pre><code>name = "Mangesh"
+age = 25
+city = "Mumbai"
+
+print("My name is " + name)
+print("My age is " + str(age))
+print("My city is " + city)</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <div class="question-header">
+                        <h3>Question 3</h3>
+                        <span class="difficulty">⭐⭐ Intermediate</span>
+                    </div>
+                    <p><strong>Task:</strong> Use the <code>sep</code> parameter to print:</p>
+                    <div class="code-block">
+                        <pre><code>Python-Data-Science-Machine-Learning</code></pre>
+                    </div>
+                    <button class="btn btn-hint" onclick="toggleHint(this)">💡 Show Hint</button>
+                    <div class="hint" style="display: none;">
+                        <strong>Hint:</strong> Use the sep parameter with the print() function.
+                        <div class="code-block" style="margin-top: 10px;">
+                            <pre><code>print("Python", "Data", "Science", "Machine", "Learning", sep="-")</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <div class="question-header">
+                        <h3>Question 4</h3>
+                        <span class="difficulty">⭐⭐ Intermediate</span>
+                    </div>
+                    <p><strong>Task:</strong> Use the <code>end</code> parameter to print on the same line:</p>
+                    <div class="code-block">
+                        <pre><code>Python Programming</code></pre>
+                    </div>
+                    <button class="btn btn-hint" onclick="toggleHint(this)">💡 Show Hint</button>
+                    <div class="hint" style="display: none;">
+                        <strong>Hint:</strong> Use the end parameter to replace the newline with a space.
+                        <div class="code-block" style="margin-top: 10px;">
+                            <pre><code>print("Python", end=" ")
+print("Programming")</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <div class="question-header">
+                        <h3>Question 5</h3>
+                        <span class="difficulty">⭐⭐ Intermediate</span>
+                    </div>
+                    <p><strong>Task:</strong> Create variables and print them using an f-string:</p>
+                    <div class="code-block">
+                        <pre><code>My name is Mangesh, I am 25 years old, and I love Python!</code></pre>
+                    </div>
+                    <button class="btn btn-hint" onclick="toggleHint(this)">💡 Show Hint</button>
+                    <div class="hint" style="display: none;">
+                        <strong>Hint:</strong> Create variables for name, age, and hobby, then use f-string formatting.
+                        <div class="code-block" style="margin-top: 10px;">
+                            <pre><code>name = "Mangesh"
+age = 25
+hobby = "Python"
+
+print(f"My name is {name}, I am {age} years old, and I love {hobby}!")</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary mark-complete" data-section="practice">Mark as Completed</button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Python Learning Hub</h4>
+                    <p>Learn Python. Practice Python. Build with Python.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#what-is-python">Python Basics</a></li>
+                        <li><a href="#simulator">Simulator</a></li>
+                        <li><a href="#practice">Practice</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Learn More</h4>
+                    <ul>
+                        <li><a href="#" onclick="alert('This will link to official Python docs')">Python.org</a></li>
+                        <li><a href="#" onclick="alert('This will link to documentation')">Documentation</a></li>
+                        <li><a href="#" onclick="alert('Contact support')">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Python Learning Hub. All rights reserved. | Made with 💙 for Python Learners</p>
+            </div>
+        </footer>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
